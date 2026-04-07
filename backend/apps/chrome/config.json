@@ -1,0 +1,11 @@
+{
+  "commands": [
+    {
+      "intent": "open_chrome",
+      "action_words": ["mở", "bật", "vào"],
+      "target_words": ["chrome", "trình duyệt", "google", "mạng", "internet"],
+      "expression": "happy",
+      "function": "open_chrome"
+    }
+  ]
+}

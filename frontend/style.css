@@ -1,0 +1,290 @@
+/* Xóa hoàn toàn nền của body để chuột có thể click xuyên qua phần rỗng */
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: transparent !important; 
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+
+    /* QUAN TRỌNG: Mọi vùng trống đều cho click xuyên qua */
+    pointer-events: none; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.toolbar-container {
+    position: absolute; /* Quan trọng: Để có thể thay đổi left/top */
+    left: 50%;          /* Vị trí ban đầu: Giữa */
+    bottom: 30px;       /* Vị trí ban đầu: Dưới */
+    transform: translateX(-50%); /* Căn giữa theo trục X */
+    
+    /* NEW: Bóp chiều cao, kéo chiều rộng */
+    height: 60px; /* Giảm mạnh chiều cao xuống còn 60px */
+    width: auto;
+    min-width: 450px; /* Kéo dài tối thiểu ra 450px để nhìn ốm hơn */
+    padding: 10px 25px; /* Giảm padding dọc, tăng padding ngang */
+    
+    /* Nền mờ và kính mờ */
+    background-color: rgba(12, 19, 36, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 999px; /* Giữ dạng viên thuốc nhưng mảnh hơn */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    display: flex;
+    align-items: center; /* Căn giữa các linh kiện theo chiều dọc */
+    justify-content: space-between; /* Đẩy các linh kiện ra 2 đầu */
+    pointer-events: auto;
+    
+    /* Chống bôi đen khi đang kéo */
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-app-region: no-drag; 
+}
+
+.top-slider {
+    display: none;
+}
+
+.toolbar {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    -webkit-app-region: no-drag;
+    cursor: grab;
+}
+
+.toolbar:active { cursor: grabbing; }
+
+@keyframes elasticPop {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    75% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+svg { fill: #e5e7eb; width: 24px; height: 24px; }
+
+.left-controls {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%; /* Bo tròn vì giờ chỉ còn 1 icon */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    /* BỎ QUYỀN KÉO THẢ ĐỂ NÚT CÓ THỂ ĐƯỢC CLICK */
+    -webkit-app-region: no-drag;
+}
+
+.left-controls:hover { background-color: rgba(255, 255, 255, 0.15); }
+.left-controls * { -webkit-app-region: no-drag; }
+
+.menu-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    -webkit-app-region: no-drag;
+}
+
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    -webkit-app-region: no-drag;
+}
+
+.icon-btn:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.9);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.dropdown-content {
+    position: absolute;
+    top:55px;
+    left:10px;
+    width:200px;
+    background-color: rgba(31, 41, 45, 0.95);
+    border:3px solid #1f2937;
+    border-radius:15px;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.2);
+    opacity:0;
+    transform:translateY(-20px);
+    pointer-events: none;
+    transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    display:flex;
+    flex-direction:column;
+    z-index:3000;
+}
+
+.dropdown-content.show { 
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+ }
+
+.menu-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 13px;
+    padding: 10px 10px;
+    text-align: left;
+    border-radius: 10px;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    -webkit-app-region: no-drag;
+}
+
+.menu-item:hover { background-color: rgba(255, 255, 255, 0.08); }
+.menu-item:active { background-color: rgba(255, 255, 255, 0.12); }
+.menu-item:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.9);
+    outline-offset: 2px;
+}
+
+.settings-title {
+    color: #e5e7eb;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.face-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Chiếm trọn không gian giữa */
+    margin: 0 10px;
+    height: 100%;
+    pointer-events: none; /* Để không chặn kéo thả nếu sếp kéo vào vùng mặt */
+}
+
+#botFace {
+    width: 130px; /* Tăng độ rộng để mắt bự hiện rõ hơn */
+    height: auto;
+    overflow: visible; /* Để hiệu ứng glow không bị cắt */
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+    transition: filter 0.3s ease;
+}
+
+/* Dùng ID cho chắc cú, không sợ nhầm lớp */
+#leftEye, #rightEye {
+    fill: white;
+    /* ÉP TÂM ĐIỂM: Đây là chìa khóa để nó chịu di chuyển khi scale */
+    transform-origin: center !important;
+    transform-box: fill-box !important; 
+    
+    /* Transition mượt mà theo kiểu đàn hồi của sếp */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.face-container svg {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.right-controls {
+    display: flex;
+    align-items: center;
+    -webkit-app-region: no-drag;
+}
+.right-controls * { -webkit-app-region: no-drag; }
+
+.mic-button {
+    background-color: #1e3a8a;
+    border: none;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(30, 58, 138, 0.5);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    /* BỎ QUYỀN KÉO THẢ ĐỂ NÚT CÓ THỂ ĐƯỢC CLICK */
+    -webkit-app-region: no-drag;
+}
+
+.mic-button:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 0 20px rgba(30, 58, 138, 0.8);
+}
+.mic-button * { -webkit-app-region: no-drag; pointer-events: auto; }
+
+/* Khi ở chế độ im lặng, cho cái nút đổi màu một tí cho chuyên nghiệp */
+.mic-button.silent-active {
+    background: #3b82f6 !important; /* Màu xanh tin nhắn */
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.mic-button svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+/* ===== HOẠT ỨNG COS MỰC ===== */
+
+/* Hoạt ảnh chớp mắt cực nhanh */
+@keyframes blink {
+    0%, 90%, 100% {
+        height: 38px;
+        y: 6px;
+    }
+    95% {
+        height: 2px;
+        y: 25px; /* Đưa về giữa mắt khi nhắm */
+    }
+}
+
+/* Hoạt ảnh phản ứng khi nghe/nói */
+@keyframes pulse-listening {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(100, 200, 255, 0.9));
+    }
+}
+
+/* Hoạt ảnh khi có lỗi */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* Class để JavaScript kích hoạt các hoạt ảnh */
+.listening-pulse {
+    animation: pulse-listening 1.5s ease-in-out infinite;
+}
+
+.error-shake {
+    animation: shake 0.4s ease-in-out;
+}

@@ -1,0 +1,25 @@
+# Python - Thư viện ảo và cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Yuki Specific - File rác phát sinh khi chạy
+backend/yuki_voice.mp3
+backend/yuki_logs.txt
+backend/*.mp3
+backend/model/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node.js (nếu sếp có dùng npm)
+node_modules/
+dist/
+
+# Environment variables (Bảo mật)
+.env

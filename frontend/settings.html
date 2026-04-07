@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuki Studio - Quản lý Kỹ năng</title>
+    <style>
+        :root { --bg: #1e1e2e; --panel: #2b2b3b; --text: #cdd6f4; --accent: #89b4fa; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; }
+        
+        /* Sidebar bên trái */
+        .sidebar { width: 250px; background: var(--panel); border-right: 1px solid #444; padding: 20px; overflow-y: auto; }
+        .app-item { padding: 10px; background: #3b3b4b; margin-bottom: 8px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .app-item:hover { background: var(--accent); color: #111; }
+
+        /* Vùng làm việc bên phải */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .form-card { background: var(--panel); padding: 30px; border-radius: 15px; max-width: 600px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        h2 { color: var(--accent); margin-top: 0; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; background: #181825; border: 1px solid #444; border-radius: 8px; color: white; box-sizing: border-box; }
+        
+        .btn-teach { width: 100%; padding: 15px; background: var(--accent); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .btn-teach:hover { filter: brightness(1.2); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>📂 Kỹ năng hiện có</h3>
+        <div id="app-list">Đang tải...</div>
+    </div>
+
+    <div class="main-content">
+        <div class="form-card">
+            <h2>🛠 Dạy Yuki Kỹ Năng Mới</h2>
+            
+            <div class="input-group">
+                <label>Mã App (Ví dụ: facebook, zalo_pc)</label>
+                <input type="text" id="app_id" placeholder="Tên thư mục lưu code">
+            </div>
+
+            <div class="input-group">
+                <label>Tên hiển thị (Ví dụ: Facebook)</label>
+                <input type="text" id="display_name" placeholder="Tên để Yuki chào sếp">
+            </div>
+
+            <div class="input-group">
+                <label>Từ khóa hành động (Dấu phẩy ngăn cách)</label>
+                <input type="text" id="action_words" placeholder="mở, bật, vào, xem">
+            </div>
+
+            <div class="input-group">
+                <label>Từ khóa mục tiêu (Dấu phẩy ngăn cách)</label>
+                <input type="text" id="target_words" placeholder="phây búc, facebook, fb">
+            </div>
+
+            <div class="input-group">
+                <label>Loại ứng dụng</label>
+                <select id="app_type">
+                    <option value="web">🌐 Trang web (Mở bằng Chrome)</option>
+                    <option value="exe">💻 Phần mềm (File .exe trên máy)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Đường dẫn / URL</label>
+                <input type="text" id="url_or_path" placeholder="https://... hoặc C:\Program Files\...">
+            </div>
+
+            <button class="btn-teach" onclick="teachYuki()">✨ DẠY YUKI NGAY</button>
+        </div>
+    </div>
+
+    <script src="Logger.js"></script>
+    <script>
+        // 1. Tự động lấy danh sách app khi mở trang
+        async function fetchApps() {
+            const listDiv = document.getElementById('app-list');
+            try {
+                YukiLog.info("Đang tải danh sách kỹ năng...");
+                const res = await fetch('http://127.0.0.1:8000/api/list-apps');
+                if (!res.ok) throw new Error(`Lỗi HTTP: ${res.status}`);
+                const folders = await res.json();
+                listDiv.innerHTML = folders.map(f => `<div class="app-item">📁 ${f}</div>`).join('') || "Chưa có kỹ năng nào.";
+                YukiLog.info(`Tải thành công ${folders.length} kỹ năng.`);
+            } catch (e) {
+                YukiLog.error(`Không thể tải danh sách kỹ năng: ${e.message}`);
+                listDiv.innerHTML = `<div style="color: #ff4d4d">Lỗi tải danh sách!</div>`;
+            }
+        }
+
+        // 2. Gửi dữ liệu để Yuki tự viết code
+        async function teachYuki() {
+            const btn = document.querySelector('.btn-teach');
+            btn.innerText = "Yuki đang học... 🧠";
+
+            const data = {
+                app_id: document.getElementById('app_id').value,
+                display_name: document.getElementById('display_name').value,
+                action_words: document.getElementById('action_words').value.split(',').map(s => s.trim()).filter(Boolean),
+                target_words: document.getElementById('target_words').value.split(',').map(s => s.trim()).filter(Boolean),
+                app_type: document.getElementById('app_type').value,
+                url_or_path: document.getElementById('url_or_path').value
+            };
+
+            YukiLog.info(`Bắt đầu dạy kỹ năng mới: ${data.app_id}`);
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/create-app', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    YukiLog.info(`Phản hồi từ server: ${result.message}`);
+                    alert(result.message);
+                    fetchApps(); // Cập nhật lại danh sách bên trái
+                } else {
+                    throw new Error(result.message || "Lỗi không xác định từ server.");
+                }
+            } catch (e) {
+                YukiLog.error(`Lỗi khi dạy kỹ năng mới: ${e.message}`);
+                alert(`Lỗi rồi sếp ơi: ${e.message}`);
+            } finally {
+                btn.innerText = "✨ DẠY YUKI NGAY";
+            }
+        }
+
+        fetchApps();
+    </script>
+</body>
+</html>

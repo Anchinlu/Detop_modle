@@ -1,0 +1,79 @@
+{
+  "commands": [
+    {
+      "intent": "greeting",
+      "action": "greeting",
+      "expression": "happy"
+    },
+    {
+      "intent": "check_time",
+      "action": "check_time",
+      "expression": "happy"
+    },
+    {
+      "intent": "how_are_you",
+      "action": "how_are_you",
+      "expression": "happy"
+    },
+    {
+      "intent": "compliment",
+      "action": "compliment",
+      "expression": "happy"
+    },
+    {
+      "intent": "smart_open_word",
+      "action": "smart_open_word",
+      "expression": "thinking"
+    },
+    {
+      "intent": "create_word_doc",
+      "action": "create_word_doc",
+      "expression": "thinking"
+    },
+    {
+      "intent": "open_pc",
+      "action": "open_pc",
+      "expression": "thinking"
+    },
+    {
+      "intent": "open_youtube",
+      "action": "open_youtube",
+      "expression": "happy",
+      "look": "right"
+    },
+    {
+      "intent": "open_chrome",
+      "action": "open_chrome",
+      "expression": "thinking",
+      "look": "left"
+    },
+    {
+      "intent": "unknown",
+      "action": "unknown",
+      "expression": "sad",
+      "look": "straight"
+    }
+  ],
+  "expressions": {
+    "happy": {
+      "duration": 2000,
+      "description": "Vui vẻ, hứng khởi"
+    },
+    "sad": {
+      "duration": 2000,
+      "description": "Buồn, tiếc nuối"
+    },
+    "thinking": {
+      "duration": 3000,
+      "description": "Đang suy nghĩ, tập trung"
+    },
+    "listening": {
+      "duration": 5000,
+      "description": "Đang nghe, chú ý"
+    },
+    "speaking": {
+      "duration": 3000,
+      "description": "Kích hoạt visualizer l|l trong emotions.js"
+    }
+  }
+}

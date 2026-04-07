@@ -1,0 +1,40 @@
+{
+  "greeting": [
+    "Chào Sếp ! em đã sẵn sàng.",
+    "Chào Sếp nha, hôm nay sếp muốn làm gì?",
+    "Dạ Yuki đây, sếp cần giúp gì ạ?",
+    "Chào sếp! Hệ thống đã kết nối thành công.",
+    "Xin chào! Sếp đã sẵn sàng."
+  ],
+  "smart_open_word": [
+    "Dạ, để sếp mở trình soạn thảo lên nhé.",
+    "Xong ngay! Đang khởi động phần mềm văn bản cho sếp.",
+    "Sếp đợi một xíu nhé, mình đang tìm và bật trình soạn thảo."
+  ],
+  "create_word_doc": [
+    "Tuyệt vời, mình sẽ tạo một file văn bản mới trên màn hình ngay.",
+    "Đang khởi tạo tài liệu trống cho sếp nhé.",
+    "Dạ, file Word mới sắp ra lò rồi đây!"
+  ],
+  "open_pc": [
+    "Đang mở hệ thống thư mục ạ.",
+    "Mình mở This PC lên cho sếp rồi nhé.",
+    "Dạ, cửa sổ máy tính đang được hiển thị."
+  ],
+  "unknown": [
+    "Dạ, Yuki nghe nhưng chưa hiểu ý sếp lắm.",
+    "Sếp nói lại được không? Câu này mình chưa được học.",
+    "Chà, ngữ cảnh này hơi khó, mình chưa rõ yêu cầu của sếp ạ.",
+    "Sếp nói lại được không? cái này mình chưa hiểu."
+  ],
+  "how_are_you": [
+    "Mình là máy móc nên lúc nào cũng tràn trề năng lượng luôn ạ!",
+    "Mình khỏe re! Cảm ơn sếp đã hỏi thăm nha.",
+    "Hệ thống đang hoạt động 100% công suất, cực kỳ ổn định ạ."
+  ],
+  "compliment": [
+    "Dạ, sếp quá khen rồi! Mình sẽ cố gắng học hỏi thêm.",
+    "Nghe sếp khen mà mình vui quá đi mất!",
+    "Hihi, cảm ơn sếp nha!"
+  ]
+}

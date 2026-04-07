@@ -1,0 +1,18 @@
+{
+  "commands": [
+    {
+      "intent": "open_wps_app",
+      "action_words": ["mở", "bật", "khởi động"],
+      "target_words": ["trình soạn thảo văn bản", "trinh soan thao van ban", "wps", "office", "phần mềm văn phòng","Trình soạn thảo","soạn thảo văn bản"],
+      "expression": "happy",
+      "function": "open_wps_only"
+    },
+    {
+      "intent": "wps_open_blank",
+      "action_words": ["mở", "tạo", "bật"],
+      "target_words": ["trang trắng", "văn bản mới", "trang word mới"],
+      "expression": "excited",
+      "function": "open_blank_doc"
+    }
+  ]
+}

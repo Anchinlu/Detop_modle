@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Desktop Assistant 🤖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="BieuCam/Effects.css">
+    <link rel="stylesheet" href="BieuCam/Plugins/ChatSystem.css">
+</head>
+<body>
+    <div class="toolbar-container">
+        <div class="top-slider"></div>
+
+        <div class="toolbar">
+            <div id="yuki-bubble">
+                <div id="yuki-text"></div>
+            </div>
+
+            <div class="left-controls">
+                <div class="menu-container">
+                    <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu">⋮</button>
+                    <div id="dropdown-menu" class="dropdown-content" role="menu" aria-hidden="true">
+                        <a href="#" id="open-settings" class="menu-item" role="menuitem">
+                            Kỹ năng của Yuki
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="face-container">
+                <div id="effect-container" style="position: absolute; pointer-events: none;"></div>
+    
+                <svg id="botFace" viewBox="0 0 100 50">
+                    <defs>
+                        <filter id="glow">
+                            <feDropShadow dx="0" dy="0" stdDeviation="1.5" flood-color="white" />
+                        </filter>
+                    </defs>
+                    
+                    <rect id="leftEye" class="eye" x="5" y="6" width="38" height="38" rx="4" fill="white" filter="url(#glow)" />
+                    
+                    <rect id="rightEye" class="eye" x="57" y="6" width="38" height="38" rx="4" fill="white" filter="url(#glow)" />
+                    
+                    </svg>
+            </div>
+
+            <div class="right-controls">
+                <button class="mic-button" id="micBtn">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                </button>
+            </div>
+
+            <div id="chat-input-plugin">
+                <input type="text" id="chat-field" placeholder="Sếp muốn Yuki làm gì?">
+            </div>
+        </div>
+    </div>
+    
+    <script src="Logger.js"></script>
+    <script src="BieuCam/Library.js"></script>
+    <script src="BieuCam/Manager.js"></script>
+    <script src="BieuCam/Effects.js"></script>
+    <script src="renderer.js"></script>
+    <script src="BieuCam/Plugins/ChatSystem.js"></script>
+</body>
+</html>

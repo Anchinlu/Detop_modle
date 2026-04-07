@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {
+      "intent": "open_youtube",
+      "action_words": [
+        "mở",
+        "bật",
+        "xem",
+        "vào"
+      ],
+      "target_words": [
+        "youtube",
+        "du túp",
+        "video",
+        "phim"
+      ],
+      "expression": "happy",
+      "function": "open_app"
+    }
+  ]
+}

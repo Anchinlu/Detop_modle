@@ -1,0 +1,18 @@
+{
+  "commands": [
+    {
+      "intent": "open_pc",
+      "action_words": ["mở", "vào", "bật"],
+      "target_words": ["máy tính", "this pc", "thư mục", "ổ đĩa"],
+      "expression": "happy",
+      "function": "open_explorer"
+    },
+    {
+      "intent": "check_time",
+      "action_words": ["mấy", "xem", "hỏi"],
+      "target_words": ["giờ", "thứ mấy", "hôm nay", "ngày bao nhiêu"],
+      "expression": "thinking",
+      "function": "get_time"
+    }
+  ]
+}

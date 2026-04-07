@@ -1,0 +1,101 @@
+/* frontend/BieuCam/Plugins/ChatSystem.css */
+
+/* 1. Bong bóng thoại Comic */
+#yuki-bubble {
+    position: absolute;
+    bottom: 90px; /* Đẩy lên trên đầu Toolbar */
+    left: 70%;
+    transform: translateX(-50%) scale(0);
+    transform-origin: bottom center;
+    background: rgba(0, 0, 0, 0.721);
+    border: 3px solid #000000be; /* Viền đậm chất comic */
+    border-radius: 20px;
+    padding: 12px 20px;
+    min-width: 120px;
+    max-width: 280px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+/* Đuôi bong bóng nhọn */
+#yuki-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 15px solid #1f2937;
+}
+
+#yuki-bubble.show {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+#yuki-text {
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    
+    /* FIX DÍNH CHỮ: Tăng khoảng cách dòng và chữ */
+    line-height: 1.6; 
+    letter-spacing: 0.5px;
+    word-spacing: 2px;
+    
+    text-align: center;
+    word-wrap: break-word;
+    white-space: pre-wrap; /* Giữ nguyên khoảng cách sếp gõ */
+}
+
+/* 2. Thanh nhập liệu trượt (Silent Mode) */
+#chat-input-plugin {
+    position: absolute;
+    top: 80px; /* Đẩy xuống dưới Toolbar (Toolbar cao tầm 50px) */
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    width: 320px;
+    z-index: 2000; /* Đảm bảo nằm trên cùng */
+    background: rgba(31, 41, 55, 0.95); /* ... */
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+#chat-input-plugin.active {
+    transform: translateX(-50%) translateY(10px); /* Tăng khoảng cách trượt xuống */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 2. Thanh Chat thu gọn và né sang phải */
+#chat-input-plugin.shrink {
+    width: 200px; 
+    transform: translateX(50px) translateY(10px); /* Né sang phải và xuống dưới */
+}
+
+#chat-field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    padding: 5px;
+}
+
+#chat-field::placeholder {
+    color: rgba(255,255,255,0.4);
+}

@@ -1,0 +1,19 @@
+{
+  "smalltalk": [
+    {
+      "intent": "greeting",
+      "keywords": ["xin chào", "chào yuki", "chào bạn", "hi yuki","yuki"],
+      "expression": "happy"
+    },
+    {
+      "intent": "how_are_you",
+      "keywords": ["khỏe không", "dạo này thế nào", "ổn không"],
+      "expression": "happy"
+    },
+    {
+      "intent": "compliment",
+      "keywords": ["giỏi quá", "thông minh", "tuyệt vời", "đẹp quá"],
+      "expression": "happy"
+    }
+  ]
+}
